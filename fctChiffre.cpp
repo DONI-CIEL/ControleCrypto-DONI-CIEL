@@ -5,7 +5,17 @@ using namespace std;
 
 void ChiffreCesarC(const char* const messageClair, char* const messageChif, const int cle)
 {
-	// A completer
+	// Pour chaque lettre du message en clair :
+	//     SI la lettre est un espace alors
+	//         La lettre chiffrée reste un espace
+	//     SINON
+	//         Attribuer un nombre à la lettre correspondant à son rang dans l'alphabet de 0 à 25
+	//         Additionner ce nombre avec la valeur de la clé
+	//         Calculer le reste de la division par 26 (modulo 26)
+	//         Traduire le nombre trouvé par la lettre correspondante
+	//     Fin SI
+	// Fin POUR
+
 
 }
 
