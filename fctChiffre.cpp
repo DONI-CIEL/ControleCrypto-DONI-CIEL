@@ -6,18 +6,36 @@ using namespace std;
 void ChiffreCesarC(const char* const messageClair, char* const messageChif, const int cle)
 {
 	// Pour chaque lettre du message en clair :
-	//     SI la lettre est un espace alors
-	//         La lettre chiffrée reste un espace
-	//     SINON
-	//         Attribuer un nombre à la lettre correspondant à son rang dans l'alphabet de 0 à 25
-	//         Additionner ce nombre avec la valeur de la clé
-	//         Calculer le reste de la division par 26 (modulo 26)
-	//         Traduire le nombre trouvé par la lettre correspondante
-	//     Fin SI
+	int i = 0;
+	while (messageClair[i] != '\0') {
+
+		// SI la lettre est un espace alors
+		if (messageClair[i] == ' ') {
+			// La lettre chiffrée reste un espace
+			messageChif[i] = ' ';
+		}
+		// SINON
+		else if (messageClair[i] >= 'a' && messageClair[i] <= 'z') {
+			// Attribuer un nombre à la lettre correspondant à son rang dans l'alphabet de 0 à 25
+			int rang = messageClair[i] - 'a';
+
+			// Additionner ce nombre avec la valeur de la clé
+			// Calculer le reste de la division par 26 (modulo 26)
+			int nouveauRang = (rang + cle) % 26;
+
+			// Traduire le nombre trouvé par la lettre correspondante
+			messageChif[i] = nouveauRang + 'a';
+		}
+		// Fin SI
+
+		i++;
+	}
 	// Fin POUR
 
-
+	// Marquer la fin de la chaîne de caractères chiffrée
+	messageChif[i] = '\0';
 }
+
 
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
 {

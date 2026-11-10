@@ -23,7 +23,24 @@ int main()
 
 	// Menu
 	
-		// A completer
+	cout << "--- CHIFFRE DE CESAR ---" << endl;
+	cout << "1. Chiffrer un message" << endl;
+	cout << "2. Dechiffrer un message" << endl;
+	cout << "Votre choix : ";
+	cin >> choix;
 
+	if (choix == '1') {
+		cout << "Entrez la cle (decalage entre 1 et 25) : ";
+		cin >> cle;
+
+		cout << "Entrez le message en clair (minuscules) : ";
+		cin.ignore(); // Supprime le \0 ou \n restant dans le tampon avant le getline
+		cin.getline(mesClairC, sizeof(mesClairC)); // Permet de saisir des espaces
+
+		// Appel de la fonction de chiffrement
+		ChiffreCesarC(mesClairC, mesChifC, cle);
+
+		cout << "Message chiffre : " << mesChifC << endl;
+	}
 	return EXIT_SUCCESS;
 }
