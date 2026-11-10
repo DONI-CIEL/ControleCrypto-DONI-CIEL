@@ -42,5 +42,17 @@ int main()
 
 		cout << "Message chiffre : " << mesChifC << endl;
 	}
+	else if (choix == '2') {
+		cout << "Entrez la cle (decalage entre 1 et 25) : ";
+		cin >> cle;
+
+		cout << "Entrez le message chiffre (minuscules) : ";
+		cin.ignore();
+		cin.getline(mesChifC, sizeof(mesChifC));
+
+		DechiffreCesarC(mesChifC, mesClairC, cle);
+
+		cout << "Message en clair : " << mesClairC << endl;
+	}
 	return EXIT_SUCCESS;
 }
