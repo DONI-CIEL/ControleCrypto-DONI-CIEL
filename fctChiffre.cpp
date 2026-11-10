@@ -39,7 +39,18 @@ void ChiffreCesarC(const char* const messageClair, char* const messageChif, cons
 
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
 {
-	// A completer
+// POUR CHAQUE lettre du message chiffré :
+//     SI la lettre est un espace alors
+//         La lettre en clair reste un espace
+//     SINON
+//         Attribuer un nombre à la lettre correspondant à son rang dans l'alphabet de 0 à 25
+//         Soustraire la valeur de la clé à ce nombre
+//         Ajouter 26 pour ne pas avoir de nombre négatif
+//         Calculer le reste de la division par 26 (modulo 26)
+//         Traduire le nombre trouvé par la lettre correspondante
+//     Fin SI
+// Fin POUR
+
 
 }
 
