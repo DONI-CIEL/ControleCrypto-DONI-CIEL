@@ -129,7 +129,42 @@ void DechiffreVigenere(const char* const messageChif, char* const messageClair, 
 
 void DechiffreCode7(const char* const mdpChifH, char* const mdpClair)
 {
-	// A completer
+		// Déclaration et initialisation de la table du masque type 7  
+		char tabcCode7[] = { 0x64, 0x73, 0x66, 0x64, 0x3b, 0x6b, 0x66, 0x6f, 0x41, 0x2c, 0x2e, 0x69, 0x79, 0x65, 0x77, 0x72, 0x6b, 0x6c, 0x64, 0x4a, 0x4b, 0x44, 0x48, 0x53, 0x55, 0x42 };
+
+		// Déclaration des tableaux : mot de passe en caractère hexa, en octet, en clair 
+		char mdpChif[MAX];
+		int seed = 0;
+		int longueurMdp;
+
+		// Extraction de la longueur du mot de passe 
+		longueurMdp = strlen(mdpChifH) / 2 - 1;
+
+		// Extraction de la graine (seed) 
+		 seed = 10* (mdpChifH[0] - '0') + (mdpChifH[1] - '0');
+
+		// Affichage du seed 
+		cout << dec << "    Seed : " << seed << endl;
+
+		// Conversion du mot de passe saisie (chaine de caractère) en une suite d’octet correspondant
+		ConvertirHexChar(mdpChifH, mdpChif);
+
+		// Réaffichage du mot de passe chiffré à partir du tableau d’octet
+		 cout << " Vous avez entre le mdp chiffre suivant ";
+		AfficherTabCharEnHexa(mdpChif);
+
+		// POUR TOUS les éléments du tableau d’octets sauf le premier 
+		for (int ind = 1; ind < longueurMdp + 1; ind++)
+		{
+			// réaliser un XOR entre les octets de ce tableau et la table de code avec le décalage égale au seed  
+			mdpClair[ind-1] = mdpChif[ind] ^ tabcCode7[seed];
+			seed++;
+			seed %= 25;
+		}
+		mdpClair[longueurMdp] = 0;
+
+		// Affichage du tableau résultat = mot de passe en clair 
+		cout << dec << "Mot de passe en clair : " << mdpClair << endl;
 
 }
 

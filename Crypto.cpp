@@ -26,10 +26,13 @@ int main()
 	cout << "--- CHIFFRE DE CESAR ---" << endl;
 	cout << "1. Chiffrer un message" << endl;
 	cout << "2. Dechiffrer un message" << endl;
+	cout << "3. Dechiffrer un mdp Cisco (Type 7)" << endl;
 	cout << "Votre choix : ";
 	cin >> choix;
 
-	if (choix == '1') {
+	switch (choix)
+	{
+	case '1':
 		cout << "Entrez la cle (decalage entre 1 et 25) : ";
 		cin >> cle;
 
@@ -41,8 +44,9 @@ int main()
 		ChiffreCesarC(mesClairC, mesChifC, cle);
 
 		cout << "Message chiffre : " << mesChifC << endl;
-	}
-	else if (choix == '2') {
+		break;
+
+	case '2':
 		cout << "Entrez la cle (decalage entre 1 et 25) : ";
 		cin >> cle;
 
@@ -53,6 +57,20 @@ int main()
 		DechiffreCesarC(mesChifC, mesClairC, cle);
 
 		cout << "Message en clair : " << mesClairC << endl;
+		break;
+
+	case '3':
+		cout << "Entrez le mot de passe chiffre Cisco Type 7 : ";
+		cin >> mesChifC;
+
+		// Appel de la fonction de déchiffrement Type 7
+		DechiffreCode7(mesChifC, mesClairC);
+		break;
+
+	default:
+		cout << "Choix invalide." << endl;
+		break;
 	}
+
 	return EXIT_SUCCESS;
 }
